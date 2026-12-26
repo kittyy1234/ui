@@ -1580,7 +1580,7 @@ function library:slider(options)
 	local raw_min = options.min or options.minimum or 0
 	local raw_max = options.max or options.maximum or 100
 	local raw_default = options.default or 10
-	local raw_step = options.interval or options.decimal
+	local raw_step = options.float or options.interval or options.decimal or options.step or options.increment or options.rounding
 	local decimals = max(decimals_of(raw_min), decimals_of(raw_max), decimals_of(raw_default), decimals_of(raw_step), options.decimals or 0)
 	local step = number_of(raw_step, nil) or (10 ^ -decimals)
 
